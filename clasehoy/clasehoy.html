@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Memoria PRO Fix</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  text-align: center;
+}
+
+h1 { margin: 10px; }
+
+.players {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 10px;
+}
+
+.player {
+  background: rgba(0,0,0,0.4);
+  padding: 10px;
+  border-radius: 12px;
+  width: 160px;
+}
+
+.player.active {
+  border: 3px solid yellow;
+  transform: scale(1.05);
+}
+
+.player img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+/* TIMER */
+.timer {
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* CARD */
+.card {
+  width: 100px;
+  height: 100px;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.card.flip .inner {
+  transform: rotateY(180deg);
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+}
+
+.front {
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.removed {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Memoria PRO (FIX 100%)</h1>
+
+<div class="players">
+  <div id="p1" class="player active">
+    <img src="https://i.pravatar.cc/80?img=5">
+    <div>Jugador 1</div>
+    <div>Puntos: <span id="score1">0</span></div>
+  </div>
+
+  <div id="p2" class="player">
+    <img src="https://i.pravatar.cc/80?img=15">
+    <div>Jugador 2</div>
+    <div>Puntos: <span id="score2">0</span></div>
+  </div>
+</div>
+
+<div class="timer">⏱ Tiempo: <span id="time">0</span>s</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+
+/* ⚽ “jugadores” representados con imágenes seguras */
+const images = [
+  "https://picsum.photos/id/237/200/200",
+  "https://picsum.photos/id/238/200/200",
+  "https://picsum.photos/id/239/200/200",
+  "https://picsum.photos/id/240/200/200",
+  "https://picsum.photos/id/237/200/200",
+  "https://picsum.photos/id/238/200/200",
+  "https://picsum.photos/id/239/200/200",
+  "https://picsum.photos/id/240/200/200"
+];
+
+images.sort(() => Math.random() - 0.5);
+
+const grid = document.getElementById("grid");
+
+let first = null;
+let second = null;
+let lock = false;
+
+let turn = 1;
+let score1 = 0;
+let score2 = 0;
+
+/* TIMER */
+let time = 0;
+let timer = setInterval(() => {
+  time++;
+  document.getElementById("time").textContent = time;
+}, 1000);
+
+function updateUI() {
+  document.getElementById("p1").classList.toggle("active", turn === 1);
+  document.getElementById("p2").classList.toggle("active", turn === 2);
+}
+
+function addScore() {
+  if (turn === 1) {
+    score1++;
+    document.getElementById("score1").textContent = score1;
+  } else {
+    score2++;
+    document.getElementById("score2").textContent = score2;
+  }
+}
+
+function switchTurn() {
+  turn = turn === 1 ? 2 : 1;
+  updateUI();
+}
+
+function reset() {
+  first = null;
+  second = null;
+  lock = false;
+}
+
+/* CREAR CARTAS */
+images.forEach(img => {
+  const card = document.createElement("div");
+  card.classList.add("card");
+
+  card.innerHTML = `
+    <div class="inner">
+      <div class="front">?</div>
+      <div class="back">
+        <img src="${img}">
+      </div>
+    </div>
+  `;
+
+  grid.appendChild(card);
+
+  card.addEventListener("click", () => {
+
+    if (lock) return;
+    if (card.classList.contains("removed")) return;
+    if (card === first) return;
+
+    card.classList.add("flip");
+
+    if (!first) {
+      first = card;
+      return;
+    }
+
+    second = card;
+    lock = true;
+
+    const img1 = first.querySelector("img").src;
+    const img2 = second.querySelector("img").src;
+
+    if (img1 === img2) {
+
+      setTimeout(() => {
+        first.classList.add("removed");
+        second.classList.add("removed");
+
+        addScore();
+        reset();
+      }, 500);
+
+    } else {
+
+      setTimeout(() => {
+        first.classList.remove("flip");
+        second.classList.remove("flip");
+
+        switchTurn();
+        reset();
+      }, 800);
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>

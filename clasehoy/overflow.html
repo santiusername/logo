@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Overflow claro y visible</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+
+    .box {
+      width: 300px;
+      height: 180px;
+      border: 3px solid black;
+      margin-bottom: 25px;
+      padding: 10px;
+      background: #f5f5f5;
+    }
+
+    .content {
+      width: 500px; /* MÁS GRANDE para forzar overflow */
+    }
+
+    img {
+      width: 180px;
+      float: left;
+      margin-right: 10px;
+    }
+
+    /* TIPOS DE OVERFLOW */
+    .visible {
+      overflow: visible;
+      background: #d0ebff;
+    }
+
+    .hidden {
+      overflow: hidden;
+      background: #ffd6d6;
+    }
+
+    .scroll {
+      overflow: scroll;
+      background: #d3f9d8;
+    }
+
+    .auto {
+      overflow: auto;
+      background: #fff3bf;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>📦 Overflow explicado (MUY VISUAL)</h1>
+
+  <p>
+    👉 El contenido es más grande que la caja para que puedas ver cómo se comporta cada overflow.
+  </p>
+
+  <!-- VISIBLE -->
+  <h2>overflow: visible (se sale)</h2>
+  <div class="box visible">
+    <div class="content">
+      <img src="https://picsum.photos/200/200?random=10">
+      Este contenido es más grande que la caja. En <b>visible</b>, todo lo que sobra se sale del borde y se ve fuera del cuadro.
+    </div>
+  </div>
+
+  <!-- HIDDEN -->
+  <h2>overflow: hidden (se corta)</h2>
+  <div class="box hidden">
+    <div class="content">
+      <img src="https://picsum.photos/200/200?random=20">
+      En <b>hidden</b>, todo lo que sobra simplemente desaparece. No puedes verlo aunque exista dentro del HTML.
+    </div>
+  </div>
+
+  <!-- SCROLL -->
+  <h2>overflow: scroll (siempre hay barras)</h2>
+  <div class="box scroll">
+    <div class="content">
+      <img src="https://picsum.photos/200/200?random=30">
+      En <b>scroll</b>, siempre aparecen barras para mover el contenido dentro de la caja, incluso si no hacen falta.
+    </div>
+  </div>
+
+  <!-- AUTO -->
+  <h2>overflow: auto (inteligente)</h2>
+  <div class="box auto">
+    <div class="content">
+      <img src="https://picsum.photos/200/200?random=40">
+      En <b>auto</b>, el scroll aparece solo cuando es necesario porque el contenido es más grande que la caja.
+    </div>
+  </div>
+
+</body>
+</html>

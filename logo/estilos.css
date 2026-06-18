@@ -1,0 +1,72 @@
+/* ==========================================================================
+   CONFIGURACIÓN GENERAL
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f4eee1; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Georgia', serif;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* Contenedor principal */
+.canvas-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 530px;
+  margin: auto;
+}
+
+/* El logo se mantiene completamente derecho (0deg) */
+.sena-logo-perspective {
+  transform-origin: 445px 225px;
+  transform: skewY(0deg); 
+}
+
+/* ==========================================================================
+   ZONA DE RESERVA PARA EL LOGO
+   ========================================================================== */
+.logo-placeholder-zone {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: -60px;
+  z-index: 10;
+}
+
+.vector-art {
+  width: 100%;
+  height: auto;
+  display: block;
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+
+/* ==========================================================================
+   ESLOGAN INFERIOR
+   ========================================================================== */
+.sena-slogan {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #7c5835;
+  text-align: center;
+  margin-top: 15px; 
+  letter-spacing: 0.1px;
+  line-height: 1.4;
+  width: 100%;
+}

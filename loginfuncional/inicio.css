@@ -1,0 +1,159 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f8fafc;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:white;
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:700;
+    color:#2563eb;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#334155;
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:#2563eb;
+}
+
+.login-btn{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 25px;
+    border-radius:8px;
+}
+
+.login-btn:hover{
+    background:#1d4ed8;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:60px 8%;
+    gap:50px;
+}
+
+.hero-content{
+    flex:1;
+}
+
+.badge{
+    display:inline-block;
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:10px 20px;
+    border-radius:30px;
+    margin-bottom:20px;
+}
+
+.hero-content h1{
+    font-size:3.5rem;
+    color:#0f172a;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    color:#64748b;
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    margin-bottom:40px;
+}
+
+.btn-primary{
+    background:#2563eb;
+    color:white;
+    padding:15px 30px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+.btn-secondary{
+    border:2px solid #2563eb;
+    color:#2563eb;
+    padding:15px 30px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+.btn-secondary:hover{
+    background:#2563eb;
+    color:white;
+}
+
+/* STATS */
+
+.stats{
+    display:flex;
+    gap:40px;
+}
+
+.stat-box h3{
+    color:#2563eb;
+    font-size:2rem;
+}
+
+.stat-box p{
+    color:#64748b;
+}
+
+/* IMAGE */
+
+.hero-image img{
+    width:100%;
+    max-width:550px;
+    border-radius:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+    .stats{
+        justify-content:center;
+    }
+}

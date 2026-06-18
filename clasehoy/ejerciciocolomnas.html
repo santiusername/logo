@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ejercicio Position</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  text-align: center;
+}
+
+/* CONTENEDOR GENERAL */
+.area {
+  width: 90%;
+  height: 500px;
+  margin: 20px auto;
+  background: #e0f7fa;
+  position: relative;
+  border: 2px solid black;
+}
+
+/* 🔴 RELATIVE (rojo) */
+.relative {
+  position: relative;
+  width: 120px;
+  height: 60px;
+  background: red;
+  color: white;
+  top: -60px;
+  left: -2px;
+}
+
+/* ⚪ STICKY (blanco) */
+.sticky {
+  position: sticky;
+  top: 0;
+  width: 120px;
+  height: 115px;
+  background: white;
+  border: 2px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🟤 ABSOLUTE (piel) */
+.absolute {
+  position: absolute;
+  width: 120px;
+  height: 60px;
+  background: #d7b899;
+  right: 20px;
+  top: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🟢 VERDE (tu nombre) */
+.verde {
+  width: 120%;
+  height: 40px;
+  background: limegreen;
+  position: absolute;
+  bottom: -80px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* 🟠 STATIC (naranja) */
+.static {
+  width: 120px;
+  height: 60px;
+  background: orange;
+  margin-top: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📦 Ejercicio de Posicionamiento</h1>
+
+<div class="area">
+
+  <!-- 🔴 relative -->
+  <div class="relative">
+    relative
+  </div>
+
+  <!-- ⚪ sticky -->
+  <div class="sticky">
+    sticky
+  </div>
+
+  <!-- 🟤 absolute -->
+  <div class="absolute">
+    absolute
+  </div>
+
+  <!-- 🟢 verde -->
+  <div class="verde">
+    andres santiago
+  </div>
+
+  <!-- 🟠 static -->
+  <div class="static">
+    static
+  </div>
+
+</div>
+
+</body>
+</html>

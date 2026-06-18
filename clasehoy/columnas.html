@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Columnas + Break CSS</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f4f4;
+  text-align: center;
+}
+
+/* CONTENEDOR COLUMNAS */
+.columns {
+  width: 80%;
+  margin: 30px auto;
+  background: white;
+  padding: 20px;
+
+  column-count: 3;
+  column-gap: 40px;
+
+  column-rule: 3px solid black;
+
+  column-fill: balance;
+}
+
+/* TEXTO */
+p {
+  text-align: justify;
+}
+
+/* ROMPER ANTES */
+.break-before {
+  break-before: column;
+  background: lightblue;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+/* ROMPER DESPUÉS */
+.break-after {
+  break-after: column;
+  background: lightgreen;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+/* OCUPA TODAS LAS COLUMNAS */
+.title {
+  column-span: all;
+  background: black;
+  color: white;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+/* BLOQUE IMPORTANTE */
+.box {
+  background: crimson;
+  color: white;
+  padding: 10px;
+  margin: 10px 0;
+  column-span: all;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📰 Columnas CSS PRO</h1>
+
+<div class="columns">
+
+  <!-- título completo -->
+  <div class="title">
+    🧠 Columnas + Break-before + Break-after
+  </div>
+
+  <p>
+    Este es un ejemplo de columnas como periódico usando CSS moderno.
+  </p>
+
+  <!-- 🔥 BREAK BEFORE -->
+  <div class="break-before">
+    🔵 break-before: column → este bloque fuerza que empiece en una nueva columna
+  </div>
+
+  <p>
+    Después del break-before, el contenido continúa en otra columna automáticamente.
+  </p>
+
+  <!-- 🔥 BREAK AFTER -->
+  <div class="break-after">
+    🟢 break-after: column → este bloque fuerza salto después de él
+  </div>
+
+  <p>
+    Este texto ya aparece después del salto de columna.
+  </p>
+
+  <!-- bloque importante -->
+  <div class="box">
+    🔥 column-span: all (ocupa todas las columnas)
+  </div>
+
+  <p>
+    Las columnas permiten crear diseños tipo revista o periódico sin usar grid o flexbox.
+  </p>
+
+</div>
+
+</body>
+</html>

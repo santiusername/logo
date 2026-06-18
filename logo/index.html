@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base Geográfica 3D - Difuminado de Unión Perfecto</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="canvas-container">
+    
+    <div class="logo-placeholder-zone"></div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 780" class="vector-art">
+      <defs>
+        <filter id="pin-shadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="25" stdDeviation="14" flood-color="#000000" flood-opacity="0.35"/>
+        </filter>
+        <filter id="base-shadow" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="25" stdDeviation="20" flood-color="#11161b" flood-opacity="0.5"/>
+        </filter>
+
+        <linearGradient id="flag-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fcd116" />
+          <stop offset="50%" stop-color="#fcd116" />
+          <stop offset="50%" stop-color="#003893" />
+          <stop offset="75%" stop-color="#003893" />
+          <stop offset="75%" stop-color="#ce1126" />
+          <stop offset="100%" stop-color="#ce1126" />
+        </linearGradient>
+
+        <linearGradient id="sena-green-3d" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00cc66" />
+          <stop offset="45%" stop-color="#009543" />
+          <stop offset="100%" stop-color="#004d22" />
+        </linearGradient>
+
+        <linearGradient id="left-edge-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+          <stop offset="92%" stop-color="#ffffff" stop-opacity="1" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="right-edge-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="8%" stop-color="#ffffff" stop-opacity="1" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+        </linearGradient>
+
+        <mask id="mask-left">
+          <polygon points="210,110 405,110 405,535" fill="url(#left-edge-fade)" />
+        </mask>
+        <mask id="mask-right">
+          <polygon points="395,110 590,110 395,535" fill="url(#right-edge-fade)" />
+        </mask>
+
+        <pattern id="grid-mesh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M 0 0 L 12 12 M 12 0 L 0 12" stroke="#ffffff" stroke-width="0.8" opacity="0.12"/>
+        </pattern>
+
+        <linearGradient id="earth-crust" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2c3e50" />
+          <stop offset="100%" stop-color="#161f27" />
+        </linearGradient>
+        
+        <radialGradient id="ocean-gradient" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#2980b9" />
+          <stop offset="70%" stop-color="#1b4f72" />
+          <stop offset="100%" stop-color="#091d2c" />
+        </radialGradient>
+
+        <linearGradient id="mountain-light" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a06b14" />
+          <stop offset="100%" stop-color="#6e470b" />
+        </linearGradient>
+        <linearGradient id="mountain-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#543605" />
+          <stop offset="100%" stop-color="#332002" />
+        </linearGradient>
+
+        <linearGradient id="forest-green" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#196f3d" />
+          <stop offset="100%" stop-color="#0e3a1e" />
+        </linearGradient>
+      </defs>
+
+      <g id="topographic-diorama" filter="url(#base-shadow)">
+        <path d="M 120,530 A 280,92 0 0,0 680,530 L 680,565 A 280,92 0 0,1 120,565 Z" fill="url(#earth-crust)" />
+        
+        <ellipse cx="400" cy="530" rx="280" ry="92" fill="url(#ocean-gradient)" stroke="#091d2c" stroke-width="1" />
+        
+        <ellipse cx="400" cy="525" rx="240" ry="75" fill="#145a32" />
+        
+        <ellipse cx="400" cy="530" rx="210" ry="60" fill="#1e8449" />
+        <path d="M 280,520 Q 400,490 520,520 Q 400,560 280,520 Z" fill="#229954" opacity="0.6" />
+
+        <g id="mountains-left">
+          <polygon points="200,530 250,470 280,535" fill="url(#mountain-light)" />
+          <polygon points="250,470 300,520 280,535" fill="url(#mountain-dark)" />
+          
+          <polygon points="240,540 285,460 320,530" fill="url(#mountain-light)" />
+          <polygon points="285,460 340,515 320,530" fill="url(#mountain-dark)" />
+        </g>
+
+        <g id="mountains-right">
+          <polygon points="460,520 510,440 550,510" fill="url(#mountain-light)" />
+          <polygon points="510,440 580,515 550,510" fill="url(#mountain-dark)" />
+          
+          <polygon points="520,530 565,465 600,525" fill="url(#mountain-light)" />
+          <polygon points="565,465 620,525 600,525" fill="url(#mountain-dark)" />
+        </g>
+
+        <path d="M 190,535 Q 240,500 270,540 Z" fill="#196f3d" opacity="0.8" />
+        <path d="M 500,525 Q 560,495 590,530 Z" fill="#196f3d" opacity="0.8" />
+
+        <g id="hydrological-system">
+          <ellipse cx="400" cy="542" rx="50" ry="16" fill="#4fa3da" stroke="#2471a3" stroke-width="1.5" />
+          <ellipse cx="396" cy="540" rx="38" ry="10" fill="#d4e6f1" opacity="0.5" />
+          
+          <path d="M 285,490 Q 310,510 355,536" fill="none" stroke="#2980b9" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M 515,480 Q 470,500 445,534" fill="none" stroke="#2980b9" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+
+        <g id="forest-clusters" fill="url(#forest-green)">
+          <circle cx="320" cy="525" r="7" /> <circle cx="326" cy="528" r="9" /> <circle cx="332" cy="526" r="6" />
+          <circle cx="315" cy="535" r="8" /> <circle cx="323" cy="538" r="10" /> <circle cx="331" cy="536" r="7" />
+          <circle cx="470" cy="525" r="8" /> <circle cx="478" cy="523" r="10" /> <circle cx="485" cy="527" r="6" />
+          <circle cx="465" cy="534" r="7" /> <circle cx="473" cy="536" r="9" /> <circle cx="482" cy="533" r="8" />
+          <circle cx="355" cy="548" r="5" fill="#27ae60" /> <circle cx="362" cy="551" r="6" fill="#1e8449" />
+          <circle cx="440" cy="550" r="5" fill="#27ae60" /> <circle cx="446" cy="547" r="6" fill="#1e8449" />
+        </g>
+
+        <polygon points="275,478 285,460 295,475 284,478" fill="#ffffff" />
+        <polygon points="500,456 510,440 522,455 511,458" fill="#ffffff" />
+      </g>
+
+      <g id="premium-3d-pin" filter="url(#pin-shadow)">
+        
+        <g mask="url(#mask-left)">
+          <polygon points="210,110 405,110 405,535" fill="url(#flag-gradient)" />
+          <polygon points="210,110 405,110 405,535" fill="url(#grid-mesh)" />
+          <polygon points="210,110 405,110 405,535" fill="#ffffff" opacity="0.05" />
+        </g>
+        
+        <g mask="url(#mask-right)">
+          <polygon points="395,110 590,110 395,535" fill="url(#sena-green-3d)" />
+          <polygon points="395,110 445,110 395,535" fill="#ffffff" opacity="0.12" />
+          <polygon points="590,110 550,110 395,535" fill="#000000" opacity="0.22" />
+        </g>
+
+        <g class="sena-logo-perspective">
+          <image href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8S7muBSCZBD0U5yzAKYZavcUCJJaNtJxI6CSt9kczMWtE-BRpldm-1CGZ4V81p-FrIYwIka3OCwVJLp_ZBm7zipLi7LqlPCOpWRsVc7Bze6lWHzAEwMIej0le_3KUmL2-5877nQuqTvQ/s1600/logoSena.png" 
+                 x="399" y="180" width="105" height="105" />
+        </g>
+      </g>
+      
+    </svg>
+
+    <p class="sena-slogan">“El SENA construye el futuro Premium de Colombia”</p>
+
+  </div>
+
+</body>
+</html>

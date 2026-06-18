@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Posiciones + Float + Clear</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+}
+
+/* ========================= */
+/* 📦 POSICIONAMIENTO */
+/* ========================= */
+
+.container {
+  width: 400px;
+  height: 300px;
+  margin: 40px auto;
+  border: 3px dashed black;
+  position: relative;
+  background: #f2f2f2;
+}
+
+.box {
+  width: 90px;
+  height: 60px;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  border-radius: 6px;
+}
+
+.top-left { background: red; top: 0; left: 0; }
+.top-right { background: orange; top: 0; right: 0; }
+.bottom-left { background: gold; bottom: 0; left: 0; color: black; }
+.bottom-right { background: green; bottom: 0; right: 0; }
+
+.center {
+  background: teal;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ========================= */
+/* 📦 FLOAT */
+/* ========================= */
+
+.section {
+  width: 80%;
+  margin: 50px auto;
+  border: 2px solid black;
+  padding: 10px;
+  text-align: left;
+}
+
+.float-left {
+  float: left;
+  width: 120px;
+  height: 80px;
+  background: red;
+  color: white;
+  margin: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.float-right {
+  float: right;
+  width: 120px;
+  height: 80px;
+  background: blue;
+  color: white;
+  margin: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================= */
+/* 🧹 CLEAR */
+/* ========================= */
+
+.clear-left {
+  clear: left;
+  background: lightgreen;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.clear-right {
+  clear: right;
+  background: lightcoral;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.clear-both {
+  clear: both;
+  background: lightblue;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📦 Position + Float + Clear</h1>
+
+<!-- ========================= -->
+<!-- 📍 POSICIONAMIENTO -->
+<!-- ========================= -->
+
+<div class="container">
+
+  <div class="box top-left">top-left</div>
+  <div class="box top-right">top-right</div>
+  <div class="box bottom-left">bottom-left</div>
+  <div class="box bottom-right">bottom-right</div>
+  <div class="box center">center</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- 📦 FLOAT + CLEAR -->
+<!-- ========================= -->
+
+<div class="section">
+
+  <h2>📌 FLOAT + CLEAR</h2>
+
+  <!-- FLOAT izquierda y derecha -->
+  <div class="float-left">LEFT 1</div>
+  <div class="float-right">RIGHT 1</div>
+
+  <p>
+    Este texto rodea los elementos flotantes. Float mueve los bloques a izquierda o derecha.
+  </p>
+
+  <!-- CLEAR LEFT -->
+  <p class="clear-left">
+    🔵 clear-left → este bloque baja debajo del float izquierdo.
+  </p>
+
+  <!-- FLOAT otra vez -->
+  <div class="float-left">LEFT 2</div>
+  <div class="float-right">RIGHT 2</div>
+
+  <!-- CLEAR RIGHT -->
+  <p class="clear-right">
+    🔴 clear-right → este bloque baja debajo del float derecho.
+  </p>
+
+  <!-- FLOAT otra vez -->
+  <div class="float-left">LEFT 3</div>
+  <div class="float-right">RIGHT 3</div>
+
+  <!-- CLEAR BOTH -->
+  <p class="clear-both">
+    🟣 clear-both → limpia ambos lados (izquierda y derecha).
+  </p>
+
+</div>
+
+</body>
+</html>
