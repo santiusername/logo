@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transformaciones CSS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.contenedor{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:80px;
+    flex-wrap:wrap;
+}
+
+.ejemplo{
+    text-align:center;
+}
+
+.base{
+    width:120px;
+    height:120px;
+    background:#ddd;
+    border:2px dashed #999;
+    margin:auto;
+    position:relative;
+}
+
+.caja{
+    width:120px;
+    height:120px;
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* ROTATE */
+.rotate{
+    background:tomato;
+    transform:rotate(30deg);
+}
+
+/* SCALE */
+.scale{
+    background:royalblue;
+    transform:scale(1.3);
+}
+
+/* SKEW */
+.skew{
+    background:goldenrod;
+    transform:skew(20deg);
+}
+
+/* MATRIX */
+.matrix{
+    background:mediumseagreen;
+    transform:matrix(
+        1,
+        0.3,
+        0.2,
+        1,
+        0,
+        0
+    );
+}
+
+.codigo{
+    margin-top:20px;
+    font-family:monospace;
+    background:white;
+    padding:10px;
+    border-radius:8px;
+    box-shadow:0 0 5px rgba(0,0,0,.1);
+}
+</style>
+</head>
+<body>
+
+<h1>Transformaciones CSS</h1>
+
+<div class="contenedor">
+
+    <div class="ejemplo">
+        <div class="base">
+            <div class="caja rotate">ROTATE</div>
+        </div>
+
+        <div class="codigo">
+            transform:<br>
+            rotate(30deg);
+        </div>
+    </div>
+
+    <div class="ejemplo">
+        <div class="base">
+            <div class="caja scale">SCALE</div>
+        </div>
+
+        <div class="codigo">
+            transform:<br>
+            scale(1.3);
+        </div>
+    </div>
+
+    <div class="ejemplo">
+        <div class="base">
+            <div class="caja skew">SKEW</div>
+        </div>
+
+        <div class="codigo">
+            transform:<br>
+            skew(20deg);
+        </div>
+    </div>
+
+    <div class="ejemplo">
+        <div class="base">
+            <div class="caja matrix">MATRIX</div>
+        </div>
+
+        <div class="codigo">
+            transform:<br>
+            matrix(1,0.3,0.2,1,0,0);
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

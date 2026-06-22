@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selección Colombia - Cartas</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial;
+}
+
+body{
+    background: linear-gradient(135deg, #ffcc00, #1b5e20);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+/* CANCHA */
+.baraja{
+    position:relative;
+    width:900px;
+    height:500px;
+}
+
+/* CARTAS */
+.carta{
+    position:absolute;
+    width:140px;
+    height:200px;
+    background:white;
+    border-radius:15px;
+    border:3px solid #ffcc00;
+    box-shadow:0 8px 18px rgba(0,0,0,0.3);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    transition:0.3s;
+}
+
+.carta:hover{
+    transform:translateY(-25px) scale(1.08);
+    z-index:999;
+}
+
+/* IMAGEN */
+.carta img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #1b5e20;
+    margin-bottom:8px;
+}
+
+/* POSICIONES */
+.vargas { left:380px; top:300px; }
+
+.muñoz { left:200px; top:200px; }
+.sanchez { left:330px; top:180px; }
+.lucumi { left:460px; top:180px; }
+.mojica { left:590px; top:200px; }
+
+.lerma { left:230px; top:80px; }
+.rios { left:370px; top:60px; }
+.james { left:510px; top:80px; }
+
+.diaz { left:150px; top:-40px; }
+.duran { left:370px; top:-60px; }
+.borre { left:590px; top:-40px; }
+
+</style>
+</head>
+
+<body>
+
+<div class="baraja">
+
+    <!-- ARQUERO -->
+    <div class="carta vargas">
+        <img src="https://i.deportesrcn.com/old/public/downloaded_images/camilovargasconcolombia.jpg?r=1_1">
+        <div>Camilo Vargas</div>
+    </div>
+
+    <!-- DEFENSAS -->
+    <div class="carta muñoz">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGYUzxKW3y2A2_wHfYiYpknl_6A3djWkgIGQ0tafzNH1REEZx6nZ0lmF0b&s=10">
+        <div>Daniel Muñoz</div>
+    </div>
+
+    <div class="carta sanchez">
+        <img src="https://imagenes.noticiasrcn.com/cms/2024/10/16110328/memes-colombia-vs-chile-eliminatorias-sudamericanas.webp?w=400&r=1_1">
+        <div>Dávinson Sánchez</div>
+    </div>
+
+    <div class="carta lucumi">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-WhaFgJTzzij3V3bbE7M8z_4U8MrY1MLPKEULFDAV8cVC1yzfYnHTYtJE&s=10">
+        <div>Jhonum Lucí</div>
+    </div>
+
+    <div class="carta mojica">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQrciPSw6XpD797w8HsfahWYh0cOC0V5Gv1FoXYKAMiw&s">
+        <div>Johan Mojica</div>
+    </div>
+
+    <!-- MEDIOCAMPO -->
+    <div class="carta lerma">
+        <img src="https://www.suregion.com/wp-content/uploads/2024/03/descarga-18.jpg">
+        <div>Jefferson Lerma</div>
+    </div>
+
+    <div class="carta rios">
+        <img src="https://i.pinimg.com/236x/39/08/b6/3908b6aa0584e550fbd87be99d1c7a94.jpg">
+        <div>Richard Ríos</div>
+    </div>
+
+    <div class="carta james">
+        <img src="https://i.pinimg.com/474x/da/2a/05/da2a057d7b373d0018df0a673a3ade2d.jpg">
+        <div>James Rodríguez</div>
+    </div>
+
+    <!-- DELANTEROS -->
+    <div class="carta diaz">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRALdtAg8ZbjUWNtIXrYs6-SaU7RrH4beflabp_XhFA3g&s">
+        <div>Luis Díaz</div>
+    </div>
+
+    <div class="carta duran">
+        <img src="https://www.radiohoy.com/wp-content/uploads/2024/10/Copia-de-Copia-de-Copia-de-955728-HDM-42.jpg">
+        <div>Jhon Durán</div>
+    </div>
+
+    <div class="carta borre">
+        <img src="https://b.fssta.com/uploads/application/soccer/headshots/26754.png">
+        <div>Rafael Borré</div>
+    </div>
+
+</div>
+
+</body>
+</html>

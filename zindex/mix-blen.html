@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mix Blend + Translate X Y</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  height: 100vh;
+}
+
+/* BOX */
+.box {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* IMAGEN */
+.box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.1) brightness(0.9);
+}
+
+/* TEXTO */
+.box h2 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1.1;
+
+  color: white;
+  text-transform: uppercase;
+  padding: 20px;
+
+  mix-blend-mode: difference;
+
+  /* TRANSFORM BASE */
+  transform: translate(0px, 0px);
+  transition: transform 0.5s ease;
+}
+
+/* HOVER: TRANSLATE X Y */
+.box:hover h2 {
+  mix-blend-mode: exclusion;
+  transform: translate(25px, -25px) scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid">
+
+  <div class="box">
+    <img src="https://www.elespectador.com/resizer/v2/BM4L7MVWY5B4HFJGDBLFTSU2CY.jpg?auth=cc6d4e5a924f655e417877904787a1eff6546040e5e6200056c5bf84e4d13149&width=1110&height=739&smart=true&quality=60" alt="">
+    <h2>Montañas<br>Explora la cima</h2>
+  </div>
+
+  <div class="box">
+    <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=1200" alt="">
+    <h2>Ciudad<br>Luces nocturnas</h2>
+  </div>
+
+  <div class="box">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200" alt="">
+    <h2>Océano<br>Profundidad azul</h2>
+  </div>
+
+  <div class="box">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200" alt="">
+    <h2>Naturaleza<br>Respira libertad</h2>
+  </div>
+
+</div>
+
+</body>
+</html>
