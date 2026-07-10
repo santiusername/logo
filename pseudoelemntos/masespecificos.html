@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Filtros con :target</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  padding: 20px;
+}
+
+/* ===== BOTONES ===== */
+.acciones {
+  margin-bottom: 20px;
+}
+
+.acciones a {
+  text-decoration: none;
+  padding: 10px 15px;
+  margin-right: 5px;
+  background: #333;
+  color: white;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.acciones a:hover {
+  background: #555;
+}
+
+/* ===== CONTENEDOR ===== */
+.ingredientes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===== ITEM BASE ===== */
+.item {
+  background: #fff;
+  border: 3px solid #ccc;
+  border-radius: 10px;
+  padding: 1rem;
+  width: 140px;
+  text-align: center;
+  box-shadow: 2px 2px 5px #ddd;
+  transition: 0.3s;
+}
+
+/* ===== TIPOS ===== */
+.fruta { border-color: orange; }
+.vegetal { border-color: green; }
+.dry { border-color: brown; background: #fdf6ee; }
+.berry { border-color: blue; font-style: italic; }
+
+/* ===== FILTROS CON :target ===== */
+
+/* ocultar TODO por defecto según filtro */
+#frutas:target ~ .ingredientes .item:not(.fruta),
+#vegetales:target ~ .ingredientes .item:not(.vegetal),
+#dry:target ~ .ingredientes .item:not(.dry),
+#berries:target ~ .ingredientes .item:not(.berry) {
+  display: none;
+}
+
+/* mostrar todo */
+#todo:target ~ .ingredientes .item {
+  display: block;
+}
+
+/* si no hay target activo, mostrar todo */
+body:not(:has(:target)) .item {
+  display: block;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== FILTROS ===== -->
+<div class="acciones">
+  <a href="#todo">Todo</a>
+  <a href="#frutas">Frutas</a>
+  <a href="#vegetales">Vegetales</a>
+  <a href="#dry">Secos</a>
+  <a href="#berries">Berries</a>
+</div>
+
+<!-- ===== TARGETS INVISIBLES ===== -->
+<div id="todo"></div>
+<div id="frutas"></div>
+<div id="vegetales"></div>
+<div id="dry"></div>
+<div id="berries"></div>
+
+<!-- ===== ITEMS ===== -->
+<div class="ingredientes">
+
+  <div class="item fruta">🍎 Manzana</div>
+  <div class="item fruta">🍌 Banana</div>
+
+  <div class="item vegetal">🥦 Brócoli</div>
+  <div class="item vegetal">🥕 Zanahoria</div>
+
+  <div class="item dry">🌰 Almendras</div>
+  <div class="item dry">🥜 Nueces</div>
+
+  <div class="item berry">🫐 Blueberry</div>
+  <div class="item berry">🍓 Fresa</div>
+
+</div>
+
+</body>
+</html>

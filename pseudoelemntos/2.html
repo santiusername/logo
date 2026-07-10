@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Dev con attr()</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: white;
+    }
+
+    /* ===== CARD ===== */
+    .profile {
+      width: 400px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(18px);
+      border-radius: 20px;
+      padding: 25px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    }
+
+    /* DECORACIÓN BEFORE */
+    .profile::before {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(0,255,170,0.2), transparent);
+      top: -80px;
+      left: -80px;
+      border-radius: 50%;
+    }
+
+    /* DECORACIÓN AFTER */
+    .profile::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(0,140,255,0.2), transparent);
+      bottom: -80px;
+      right: -80px;
+      border-radius: 50%;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px solid #00ffaa;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 22px;
+    }
+
+    /* ===== USO DE attr() ===== */
+    .role::after {
+      content: " (" attr(data-level) ")";
+      color: #00ffaa;
+      font-size: 13px;
+    }
+
+    .role {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 15px;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .skill {
+      background: rgba(255,255,255,0.08);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      position: relative;
+    }
+
+    /* TOOLTIP CON attr() */
+    .skill::after {
+      content: attr(data-exp) " años exp";
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: black;
+      color: white;
+      font-size: 10px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      opacity: 0;
+      transition: 0.2s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .skill:hover::after {
+      opacity: 1;
+    }
+
+    /* ===== CHECKLIST ===== */
+    .section-title {
+      margin: 10px 0;
+      font-size: 13px;
+      opacity: 0.7;
+      text-transform: uppercase;
+    }
+
+    .section-title::before {
+      content: "💻 ";
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+      padding: 10px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      position: relative;
+      transition: 0.3s;
+      overflow: hidden;
+    }
+
+    .item::before {
+      content: "✔ ";
+      color: #00ffaa;
+      margin-right: 5px;
+    }
+
+    .item::after {
+      content: attr(data-progress) "%";
+      position: absolute;
+      right: 10px;
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .item:hover {
+      transform: translateX(5px);
+      background: rgba(255,255,255,0.12);
+    }
+
+    input {
+      margin-right: 10px;
+      accent-color: #00ffaa;
+      cursor: pointer;
+    }
+
+    label {
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="profile">
+
+    <!-- HEADER -->
+    <div class="header">
+      <img class="avatar" src="https://i.pravatar.cc/150?img=8" alt="dev">
+      <h2>Alex Dev</h2>
+
+      <!-- attr() USO -->
+      <div class="role" data-level="Senior Full Stack">
+        Software Developer
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="skills">
+
+      <div class="skill" data-exp="3">HTML</div>
+      <div class="skill" data-exp="3">CSS</div>
+      <div class="skill" data-exp="4">JavaScript</div>
+      <div class="skill" data-exp="2">React</div>
+      <div class="skill" data-exp="2">Node.js</div>
+
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="section-title">Progreso técnico</div>
+
+    <div class="item" data-progress="80">
+      <input type="checkbox">
+      <label>Arquitectura de software</label>
+    </div>
+
+    <div class="item" data-progress="70">
+      <input type="checkbox">
+      <label>APIs REST</label>
+    </div>
+
+    <div class="item" data-progress="60">
+      <input type="checkbox">
+      <label>Bases de datos</label>
+    </div>
+
+    <div class="item" data-progress="90">
+      <input type="checkbox">
+      <label>Deploy en producción</label>
+    </div>
+
+  </div>
+
+</body>
+</html>

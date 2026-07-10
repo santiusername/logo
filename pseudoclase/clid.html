@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Math Adventure CSS Learning</title>
+
+<style>
+
+/* =========================
+   BASE DEL JUEGO
+========================= */
+
+/* Todo el diseño base del juego */
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#60a5fa,#a78bfa);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+}
+
+/* Caja principal del juego */
+.game{
+  background:rgba(0,0,0,.3);
+  padding:25px;
+  border-radius:20px;
+  width:320px;
+  text-align:center;
+}
+
+/* =========================
+   HOVER (:hover)
+   👉 Cuando pasas el mouse
+========================= */
+
+button:hover{
+  transform:scale(1.05);
+  transition:.2s;
+}
+
+/* =========================
+   ACTIVE (:active)
+   👉 Cuando haces click
+========================= */
+
+button:active{
+  transform:scale(0.95);
+  background:red;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+button{
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* =========================
+   GRID DE RESPUESTAS
+========================= */
+
+.options{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:15px;
+}
+
+/* =========================
+   TEXTO DE FEEDBACK
+========================= */
+
+.feedback{
+  margin-top:10px;
+  font-weight:bold;
+}
+
+/* correcto */
+.correct{
+  color:#22c55e;
+}
+
+/* incorrecto */
+.wrong{
+  color:#ef4444;
+}
+
+/* =========================
+   PSEUDOCLASES DE LISTA
+   (las aplicamos en botones como "elementos hijos")
+========================= */
+
+/* FIRST CHILD
+   👉 primer botón (respuesta 1) */
+button:first-child{
+  border:3px solid #22c55e;
+}
+
+/* LAST CHILD
+   👉 último botón */
+button:last-child{
+  border:3px solid #ef4444;
+}
+
+/* NTH CHILD
+   👉 botón número 3 (respuesta especial) */
+button:nth-child(3){
+  background:#facc15;
+  color:black;
+}
+
+/* =========================
+   FOCUS (teclado)
+   👉 cuando seleccionas con TAB
+========================= */
+
+button:focus{
+  outline:3px solid yellow;
+}
+
+/* =========================
+   FOCUS-VISIBLE
+   👉 solo cuando es navegación teclado real
+========================= */
+
+button:focus-visible{
+  box-shadow:0 0 0 4px rgba(255,255,0,.5);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+  <h1>➕ Math Adventure</h1>
+
+  <p>Resuelve la suma</p>
+
+  <h2>
+    <span id="n1">0</span> + <span id="n2">0</span>
+  </h2>
+
+  <!-- RESPUESTAS -->
+  <div class="options" id="options"></div>
+
+  <!-- FEEDBACK -->
+  <div class="feedback" id="feedback"></div>
+
+  <p>⭐ Puntos: <span id="score">0</span></p>
+
+</div>
+
+<script>
+
+/* =========================
+   LÓGICA DEL JUEGO
+========================= */
+
+let score = 0;
+
+let n1, n2, correct;
+
+/* Crear nueva pregunta */
+function newGame(){
+
+  n1 = Math.floor(Math.random()*10);
+  n2 = Math.floor(Math.random()*10);
+
+  correct = n1 + n2;
+
+  document.getElementById("n1").innerText = n1;
+  document.getElementById("n2").innerText = n2;
+
+  let options = [
+    correct,
+    correct + 1,
+    correct - 1,
+    correct + 2
+  ];
+
+  options.sort(()=>Math.random()-0.5);
+
+  const container = document.getElementById("options");
+  container.innerHTML = "";
+
+  /* =========================
+     CREACIÓN DINÁMICA DE BOTONES
+  ========================= */
+
+  options.forEach((num, index)=>{
+
+    let btn = document.createElement("button");
+
+    btn.innerText = num;
+
+    btn.onclick = ()=>check(num);
+
+    /* aquí entran las pseudoclases:
+       :first-child → primer botón
+       :last-child → último botón
+       :nth-child → posición específica */
+    
+    container.appendChild(btn);
+  });
+}
+
+/* comprobar respuesta */
+function check(value){
+
+  const feedback = document.getElementById("feedback");
+
+  if(value === correct){
+    score++;
+    feedback.innerText = "✔ ¡Correcto!";
+    feedback.className = "feedback correct";
+  }else{
+    feedback.innerText = "❌ Intenta otra vez";
+    feedback.className = "feedback wrong";
+  }
+
+  document.getElementById("score").innerText = score;
+
+  setTimeout(newGame,800);
+}
+
+newGame();
+
+</script>
+
+</body>
+</html>

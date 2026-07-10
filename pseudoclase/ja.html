@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Validación de contraseña</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f4f4;
+  padding: 40px;
+}
+
+.box {
+  background: white;
+  padding: 20px;
+  width: 320px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px solid gray;
+  border-radius: 5px;
+  outline: none;
+}
+
+input:focus {
+  border-color: blue;
+}
+
+/* 🔘 BOTÓN DESACTIVADO */
+button:disabled {
+  background: gray;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 🔘 BOTÓN ACTIVADO */
+button:enabled {
+  background: green;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:enabled:hover {
+  background: darkgreen;
+  transform: scale(1.05);
+}
+
+/* MENSAJE */
+.msg {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <h2>Contraseña segura</h2>
+
+  <input type="password" id="pass" placeholder="Escribe tu contraseña">
+
+  <div class="msg" id="msg">Debe tener 10+ caracteres, número y símbolo</div>
+
+  <button id="btn" disabled>Registrar</button>
+
+</div>
+
+<script>
+const pass = document.getElementById("pass");
+const btn = document.getElementById("btn");
+const msg = document.getElementById("msg");
+
+// regex: al menos 1 número, 1 símbolo y 10 caracteres mínimo
+const regex = /^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{10,}$/;
+
+pass.addEventListener("input", () => {
+  const value = pass.value;
+
+  if (regex.test(value)) {
+    btn.disabled = false;
+    msg.style.color = "green";
+    msg.textContent = "Contraseña segura ✔";
+  } else {
+    btn.disabled = true;
+    msg.style.color = "red";
+    msg.textContent = "Debe tener 10+ caracteres, número y símbolo";
+  }
+});
+</script>
+
+</body>
+</html>

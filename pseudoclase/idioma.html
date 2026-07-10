@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Cambio de idioma con :lang()</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#0f172a,#1e293b);
+      color:white;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    .container{
+      width:100%;
+      max-width:900px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:25px;
+      padding:40px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 20px 40px rgba(0,0,0,.4);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:10px;
+      font-size:42px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#cbd5e1;
+      margin-bottom:40px;
+    }
+
+    /* =========================
+       BOTONES
+    ========================= */
+
+    .buttons{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:20px;
+      margin-bottom:40px;
+    }
+
+    button{
+      padding:18px;
+      border:none;
+      border-radius:18px;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:.3s;
+      font-weight:bold;
+    }
+
+    button:hover{
+      transform:translateY(-5px);
+    }
+
+    .es-btn{
+      background:#2563eb;
+    }
+
+    .en-btn{
+      background:#16a34a;
+    }
+
+    .zh-btn{
+      background:#dc2626;
+    }
+
+    .fr-btn{
+      background:#9333ea;
+    }
+
+    /* =========================
+       CONTENIDO
+    ========================= */
+
+    .content{
+      padding:30px;
+      border-radius:20px;
+      transition:.4s;
+    }
+
+    /* :lang() funcionando */
+
+    .content:lang(es){
+      background:rgba(37,99,235,.15);
+      border-left:8px solid #3b82f6;
+    }
+
+    .content:lang(en){
+      background:rgba(22,163,74,.15);
+      border-left:8px solid #22c55e;
+    }
+
+    .content:lang(zh){
+      background:rgba(220,38,38,.15);
+      border-left:8px solid #ef4444;
+    }
+
+    .content:lang(fr){
+      background:rgba(147,51,234,.15);
+      border-left:8px solid #a855f7;
+    }
+
+    .content h2{
+      margin-bottom:20px;
+      font-size:32px;
+    }
+
+    .content p{
+      line-height:1.8;
+      color:#e2e8f0;
+      font-size:18px;
+    }
+
+    .badge{
+      display:inline-block;
+      margin-top:25px;
+      padding:10px 18px;
+      border-radius:999px;
+      background:rgba(255,255,255,.1);
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1 id="title">
+      Cambio de idioma con :lang()
+    </h1>
+
+    <p class="subtitle">
+      Presiona un botón para cambiar el idioma dinámicamente.
+    </p>
+
+    <!-- BOTONES -->
+
+    <div class="buttons">
+
+      <button class="es-btn" onclick="changeLanguage('es')">
+        🇪🇸 Español
+      </button>
+
+      <button class="en-btn" onclick="changeLanguage('en')">
+        🇺🇸 English
+      </button>
+
+      <button class="zh-btn" onclick="changeLanguage('zh')">
+        🇨🇳 中文
+      </button>
+
+      <button class="fr-btn" onclick="changeLanguage('fr')">
+        🇫🇷 Français
+      </button>
+
+    </div>
+
+    <!-- CONTENIDO -->
+
+    <div class="content" id="content" lang="es">
+
+      <h2 id="heading">
+        Hola 👋
+      </h2>
+
+      <p id="text">
+        Esta página usa la pseudoclase CSS
+        <strong>:lang()</strong>
+        para cambiar estilos automáticamente
+        dependiendo del idioma actual.
+      </p>
+
+      <div class="badge" id="badge">
+        Idioma actual: Español
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    const translations = {
+
+      es: {
+        title: "Cambio de idioma con :lang()",
+        heading: "Hola 👋",
+        text:
+          "Esta página usa la pseudoclase CSS :lang() para cambiar estilos automáticamente dependiendo del idioma actual.",
+        badge: "Idioma actual: Español"
+      },
+
+      en: {
+        title: "Language switch using :lang()",
+        heading: "Hello 👋",
+        text:
+          "This page uses the CSS :lang() pseudo-class to automatically change styles depending on the current language.",
+        badge: "Current language: English"
+      },
+
+      zh: {
+        title: "使用 :lang() 切换语言",
+        heading: "你好 👋",
+        text:
+          "此页面使用 CSS :lang() 伪类根据当前语言自动更改样式。",
+        badge: "当前语言：中文"
+      },
+
+      fr: {
+        title: "Changer de langue avec :lang()",
+        heading: "Bonjour 👋",
+        text:
+          "Cette page utilise la pseudo-classe CSS :lang() pour changer automatiquement les styles selon la langue actuelle.",
+        badge: "Langue actuelle : Français"
+      }
+
+    };
+
+    function changeLanguage(lang){
+
+      // Cambiar atributo lang
+      const content = document.getElementById("content");
+      content.setAttribute("lang", lang);
+
+      // Cambiar textos
+      document.getElementById("title").innerText =
+        translations[lang].title;
+
+      document.getElementById("heading").innerText =
+        translations[lang].heading;
+
+      document.getElementById("text").innerText =
+        translations[lang].text;
+
+      document.getElementById("badge").innerText =
+        translations[lang].badge;
+    }
+
+  </script>
+
+</body>
+</html>

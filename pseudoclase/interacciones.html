@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pseudoclases CSS Interactivas</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Inter, Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#0f172a,#1e293b);
+      min-height:100vh;
+      padding:40px;
+      color:white;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:10px;
+      font-size:48px;
+    }
+
+    .subtitle{
+      text-align:center;
+      margin-bottom:50px;
+      color:#cbd5e1;
+      font-size:18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.06);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px;
+      padding:30px;
+      transition:.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#60a5fa;
+      box-shadow:0 20px 40px rgba(0,0,0,.3);
+    }
+
+    .tag{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:13px;
+      margin-bottom:20px;
+      background:#2563eb;
+    }
+
+    h2{
+      margin-bottom:15px;
+    }
+
+    p{
+      color:#cbd5e1;
+      margin-bottom:25px;
+      line-height:1.6;
+    }
+
+    /* ===============================
+       HOVER
+    =============================== */
+
+    .hover-btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(45deg,#3b82f6,#06b6d4);
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .hover-btn:hover{
+      transform:scale(1.05);
+      letter-spacing:1px;
+      box-shadow:
+        0 0 20px rgba(59,130,246,.6),
+        0 0 40px rgba(6,182,212,.4);
+    }
+
+    /* ===============================
+       ACTIVE
+    =============================== */
+
+    .active-btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:14px;
+      background:#f43f5e;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:.15s;
+    }
+
+    .active-btn:active{
+      transform:scale(.90);
+      background:#be123c;
+      box-shadow:inset 0 5px 15px rgba(0,0,0,.4);
+    }
+
+    /* ===============================
+       FOCUS
+    =============================== */
+
+    .focus-input{
+      width:100%;
+      padding:16px;
+      border-radius:14px;
+      border:2px solid transparent;
+      background:#0f172a;
+      color:white;
+      outline:none;
+      transition:.3s;
+    }
+
+    .focus-input:focus{
+      border-color:#22c55e;
+      box-shadow:
+        0 0 0 5px rgba(34,197,94,.2);
+      transform:scale(1.02);
+    }
+
+    /* ===============================
+       FOCUS VISIBLE
+    =============================== */
+
+    .focus-visible-btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:14px;
+      background:#8b5cf6;
+      color:white;
+      cursor:pointer;
+      transition:.3s;
+      font-size:16px;
+    }
+
+    .focus-visible-btn:hover{
+      background:#7c3aed;
+    }
+
+    .focus-visible-btn:focus{
+      outline:none;
+    }
+
+    .focus-visible-btn:focus-visible{
+      outline:4px dashed #facc15;
+      outline-offset:6px;
+      transform:translateY(-3px);
+    }
+
+    /* ===============================
+       FOCUS WITHIN
+    =============================== */
+
+    .form-box{
+      padding:20px;
+      border-radius:16px;
+      border:2px solid rgba(255,255,255,.1);
+      transition:.3s;
+      background:rgba(255,255,255,.03);
+    }
+
+    .form-box:focus-within{
+      border-color:#38bdf8;
+      box-shadow:
+        0 0 0 6px rgba(56,189,248,.15);
+      transform:scale(1.02);
+    }
+
+    .form-box input{
+      width:100%;
+      margin-top:10px;
+      padding:14px;
+      border-radius:12px;
+      border:none;
+      background:#0f172a;
+      color:white;
+      outline:none;
+    }
+
+    /* ===============================
+       EXTRA CARD HOVER
+    =============================== */
+
+    .magic-card{
+      margin-top:50px;
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      padding:40px;
+      border-radius:24px;
+      text-align:center;
+      transition:.4s;
+      cursor:pointer;
+    }
+
+    .magic-card:hover{
+      transform:rotate(-1deg) scale(1.03);
+      box-shadow:
+        0 25px 50px rgba(124,58,237,.4);
+    }
+
+    .magic-card h2{
+      font-size:36px;
+      margin-bottom:10px;
+    }
+
+    .magic-card p{
+      color:#e0e7ff;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Pseudoclases CSS</h1>
+
+    <p class="subtitle">
+      Ejemplos visuales modernos de:
+      hover, active, focus, focus-visible y focus-within
+    </p>
+
+    <div class="grid">
+
+      <!-- HOVER -->
+      <div class="card">
+        <span class="tag">:hover</span>
+
+        <h2>Hover Effect</h2>
+
+        <p>
+          Pasa el mouse sobre el botón y verás animación,
+          brillo y escalado.
+        </p>
+
+        <button class="hover-btn">
+          Hover sobre mí
+        </button>
+      </div>
+
+      <!-- ACTIVE -->
+      <div class="card">
+        <span class="tag">:active</span>
+
+        <h2>Active Effect</h2>
+
+        <p>
+          Mantén presionado el botón para activar
+          el efecto de clic.
+        </p>
+
+        <button class="active-btn">
+          Haz clic
+        </button>
+      </div>
+
+      <!-- FOCUS -->
+      <div class="card">
+        <span class="tag">:focus</span>
+
+        <h2>Focus Input</h2>
+
+        <p>
+          Haz clic dentro del input y mira el efecto focus.
+        </p>
+
+        <input
+          class="focus-input"
+          type="text"
+          placeholder="Escribe algo..."
+        />
+      </div>
+
+      <!-- FOCUS VISIBLE -->
+      <div class="card">
+        <span class="tag">:focus-visible</span>
+
+        <h2>Focus Visible</h2>
+
+        <p>
+          Navega con TAB para ver el outline accesible.
+        </p>
+
+        <button class="focus-visible-btn">
+          Usa TAB aquí
+        </button>
+      </div>
+
+      <!-- FOCUS WITHIN -->
+      <div class="card">
+        <span class="tag">:focus-within</span>
+
+        <h2>Formulario Reactivo</h2>
+
+        <p>
+          El contenedor cambia cuando el input interno tiene foco.
+        </p>
+
+        <div class="form-box">
+          <label>Email</label>
+
+          <input
+            type="email"
+            placeholder="correo@ejemplo.com"
+          />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EXTRA -->
+    <div class="magic-card">
+      <h2>✨ CSS Interactivo</h2>
+
+      <p>
+        Combinar pseudoclases + transiciones crea interfaces modernas.
+      </p>
+    </div>
+
+  </div>
+
+</body>
+</html>

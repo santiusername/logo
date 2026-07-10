@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pseudoclases de Ubicación</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      min-height:100vh;
+      padding:40px;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:10px;
+      font-size:45px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#cbd5e1;
+      margin-bottom:50px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:20px;
+      padding:25px;
+      transition:.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 15px 35px rgba(0,0,0,.3);
+    }
+
+    .tag{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background:#2563eb;
+      margin-bottom:15px;
+      font-size:13px;
+    }
+
+    h2{
+      margin-bottom:12px;
+    }
+
+    p{
+      color:#cbd5e1;
+      line-height:1.6;
+      margin-bottom:20px;
+    }
+
+    /* ===================================
+       :any-link
+    =================================== */
+
+    .any-link-demo:any-link{
+      color:#38bdf8;
+      text-decoration:none;
+      font-weight:bold;
+      transition:.3s;
+    }
+
+    .any-link-demo:any-link:hover{
+      color:#facc15;
+    }
+
+    /* ===================================
+       :link
+    =================================== */
+
+    .link-demo:link{
+      color:#22c55e;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    /* ===================================
+       :visited
+    =================================== */
+
+    .visited-demo:visited{
+      color:#a855f7;
+    }
+
+    /* ===================================
+       :hover
+    =================================== */
+
+    .hover-demo{
+      color:#f97316;
+      text-decoration:none;
+      transition:.3s;
+      font-weight:bold;
+    }
+
+    .hover-demo:hover{
+      color:#fb7185;
+      letter-spacing:1px;
+    }
+
+    /* ===================================
+       :active
+    =================================== */
+
+    .active-demo{
+      color:#06b6d4;
+      text-decoration:none;
+      font-weight:bold;
+      transition:.1s;
+    }
+
+    .active-demo:active{
+      color:#ef4444;
+      transform:scale(.95);
+    }
+
+    /* ===================================
+       :target
+    =================================== */
+
+    .target-box{
+      margin-top:20px;
+      padding:20px;
+      border-radius:16px;
+      background:#1e293b;
+      border:2px solid transparent;
+      transition:.4s;
+    }
+
+    .target-box:target{
+      border-color:#facc15;
+      background:#334155;
+      transform:scale(1.03);
+      box-shadow:0 0 25px rgba(250,204,21,.3);
+    }
+
+    .btn-target{
+      display:inline-block;
+      margin-top:15px;
+      padding:12px 18px;
+      border-radius:12px;
+      background:#2563eb;
+      color:white;
+      text-decoration:none;
+      transition:.3s;
+    }
+
+    .btn-target:hover{
+      background:#1d4ed8;
+    }
+
+    /* ===================================
+       NAV
+    =================================== */
+
+    nav{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      margin-bottom:50px;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      padding:12px 20px;
+      border-radius:12px;
+      background:#1e293b;
+      color:white;
+      text-decoration:none;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      background:#2563eb;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Pseudoclases de Ubicación</h1>
+
+  <p class="subtitle">
+    Ejemplos visuales de:
+    any-link, link, visited, hover, active y target
+  </p>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#seccion1">Ir a Sección 1</a>
+    <a href="#seccion2">Ir a Sección 2</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- ANY LINK -->
+    <div class="card">
+      <span class="tag">:any-link</span>
+
+      <h2>Any Link</h2>
+
+      <p>
+        Aplica estilos a cualquier enlace
+        visitado o no visitado.
+      </p>
+
+      <a
+        class="any-link-demo"
+        href="https://google.com"
+        target="_blank"
+      >
+        Abrir Google
+      </a>
+    </div>
+
+    <!-- LINK -->
+    <div class="card">
+      <span class="tag">:link</span>
+
+      <h2>Link</h2>
+
+      <p>
+        Estilo aplicado SOLO a enlaces
+        no visitados.
+      </p>
+
+      <a
+        class="link-demo"
+        href="https://developer.mozilla.org"
+        target="_blank"
+      >
+        Enlace no visitado
+      </a>
+    </div>
+
+    <!-- VISITED -->
+    <div class="card">
+      <span class="tag">:visited</span>
+
+      <h2>Visited</h2>
+
+      <p>
+        Cambia el color cuando el enlace
+        ya fue visitado.
+      </p>
+
+      <a
+        class="visited-demo"
+        href="https://wikipedia.org"
+        target="_blank"
+      >
+        Visita Wikipedia
+      </a>
+    </div>
+
+    <!-- HOVER -->
+    <div class="card">
+      <span class="tag">:hover</span>
+
+      <h2>Hover</h2>
+
+      <p>
+        Pasa el mouse encima del enlace.
+      </p>
+
+      <a
+        class="hover-demo"
+        href="#"
+      >
+        Hover aquí
+      </a>
+    </div>
+
+    <!-- ACTIVE -->
+    <div class="card">
+      <span class="tag">:active</span>
+
+      <h2>Active</h2>
+
+      <p>
+        Mantén presionado el enlace.
+      </p>
+
+      <a
+        class="active-demo"
+        href="#"
+      >
+        Mantén clic
+      </a>
+    </div>
+
+    <!-- TARGET -->
+    <div class="card">
+      <span class="tag">:target</span>
+
+      <h2>Target</h2>
+
+      <p>
+        Navega hacia una sección usando #id.
+      </p>
+
+      <a href="#seccion1" class="btn-target">
+        Activar Sección 1
+      </a>
+
+      <a href="#seccion2" class="btn-target">
+        Activar Sección 2
+      </a>
+    </div>
+
+  </div>
+
+  <!-- TARGET SECTIONS -->
+
+  <div
+    id="seccion1"
+    class="target-box"
+  >
+    <h2>📌 Sección 1</h2>
+
+    <p>
+      Esta sección se activa usando :target
+      cuando el hash coincide con el id.
+    </p>
+  </div>
+
+  <div
+    id="seccion2"
+    class="target-box"
+  >
+    <h2>🚀 Sección 2</h2>
+
+    <p>
+      También cambia visualmente al convertirse
+      en el target actual de la URL.
+    </p>
+  </div>
+
+</body>
+</html>

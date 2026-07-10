@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penalty Shootout PRO</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:linear-gradient(#3cb043,#1f7a1f);
+overflow:hidden;
+height:100vh;
+}
+
+/* CANCHA */
+.field{
+position:relative;
+width:100%;
+height:100vh;
+}
+
+.centerLine{
+position:absolute;
+left:50%;
+top:0;
+width:4px;
+height:100%;
+background:white;
+opacity:.2;
+}
+
+.centerCircle{
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+width:240px;
+height:240px;
+border:3px solid rgba(255,255,255,.2);
+border-radius:50%;
+}
+
+/* PORTERIA */
+.goal{
+position:absolute;
+right:20px;
+top:50%;
+transform:translateY(-50%);
+width:160px;
+height:230px;
+border:5px solid white;
+border-left:none;
+overflow:hidden;
+background:repeating-linear-gradient(
+90deg,
+transparent 0,
+transparent 12px,
+rgba(255,255,255,.15) 12px,
+rgba(255,255,255,.15) 14px
+);
+}
+
+/* ARQUERO */
+.keeper{
+position:absolute;
+width:42px;
+height:80px;
+background:#111827;
+border-radius:12px;
+left:60px;
+top:90px;
+transition:.4s;
+}
+
+.keeper:before{
+content:"";
+position:absolute;
+width:30px;
+height:30px;
+background:#ffd5b5;
+border-radius:50%;
+left:6px;
+top:-18px;
+}
+
+.left{transform:translateX(-45px) rotate(-15deg);}
+.center{transform:translateX(0);}
+.right{transform:translateX(45px) rotate(15deg);}
+
+/* BALON */
+.ball{
+position:absolute;
+width:22px;
+height:22px;
+border-radius:50%;
+background:white;
+box-shadow:0 0 8px black;
+left:50%;
+top:55%;
+transition:1s ease;
+}
+
+/* CONTROLES */
+.controls{
+position:absolute;
+left:15px;
+top:15px;
+width:260px;
+background:rgba(0,0,0,.55);
+padding:15px;
+border-radius:15px;
+color:white;
+}
+
+select,button{
+width:100%;
+padding:10px;
+margin-top:8px;
+border:none;
+border-radius:8px;
+}
+
+button{
+background:#facc15;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* RESULTADO */
+.result{
+position:absolute;
+right:15px;
+top:15px;
+background:rgba(0,0,0,.5);
+padding:12px;
+border-radius:10px;
+color:white;
+}
+
+/* MARCADOR */
+.score{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+top:15px;
+background:rgba(0,0,0,.5);
+padding:10px 20px;
+border-radius:12px;
+color:white;
+font-size:22px;
+font-weight:bold;
+}
+
+/* JUGADORES */
+.players{
+position:absolute;
+left:15px;
+top:170px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.player{
+width:90px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
+}
+
+.player:hover{transform:scale(1.05);}
+.player.selected{transform:scale(1.1);}
+
+.head{
+width:26px;
+height:26px;
+background:#ffd5b5;
+border-radius:50%;
+margin:0 auto;
+}
+
+.body{
+width:34px;
+height:44px;
+border-radius:6px;
+margin:2px auto;
+}
+
+.colombia .body{background:#ffd400;}
+.france .body{background:#2563eb;}
+
+.legs{
+display:flex;
+justify-content:center;
+gap:6px;
+}
+
+.legs span{
+width:4px;
+height:20px;
+background:#111;
+}
+
+.name{
+font-size:11px;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="field">
+
+<div class="centerLine"></div>
+<div class="centerCircle"></div>
+
+<div class="controls">
+<select id="mode">
+<option value="">Orden</option>
+<option value="par">Par</option>
+<option value="impar">Impar</option>
+</select>
+
+<select id="playerSelect"></select>
+
+<button onclick="shoot()">⚽ TIRAR PENAL</button>
+</div>
+
+<div class="score" id="score">⚽ 0 | 🧤 0</div>
+<div class="result" id="result">Selecciona jugador</div>
+
+<div class="goal">
+<div id="keeper" class="keeper"></div>
+</div>
+
+<div id="ball" class="ball"></div>
+
+<div id="players" class="players"></div>
+
+</div>
+
+<script>
+
+const colombia=["James","Lucho","Cuadrado","Falcao","Ospina"];
+const france=["Mbappé","Griezmann","Benzema","Kanté","Varane"];
+
+let allPlayers=[];
+let selected="";
+let goles=0;
+let atajadas=0;
+
+const playersBox=document.getElementById("players");
+const select=document.getElementById("playerSelect");
+
+function render(){
+
+playersBox.innerHTML="";
+select.innerHTML="<option value=''>Jugador</option>";
+allPlayers=[];
+
+colombia.forEach(n=>allPlayers.push({n,team:"colombia"}));
+france.forEach(n=>allPlayers.push({n,team:"france"}));
+
+const mode=document.getElementById("mode").value;
+
+if(mode==="par") allPlayers=allPlayers.filter((p,i)=>i%2===0);
+if(mode==="impar") allPlayers=allPlayers.filter((p,i)=>i%2!==0);
+
+allPlayers.forEach(p=>{
+
+const div=document.createElement("div");
+div.className="player "+p.team;
+
+div.innerHTML=`
+<div class="head"></div>
+<div class="body"></div>
+<div class="legs"><span></span><span></span></div>
+<div class="name">${p.n}</div>
+`;
+
+div.onclick=()=>selectPlayer(p.n);
+
+playersBox.appendChild(div);
+
+let opt=document.createElement("option");
+opt.value=p.n;
+opt.textContent=p.n;
+select.appendChild(opt);
+
+});
+
+}
+
+function selectPlayer(name){
+
+selected=name;
+
+document.querySelectorAll(".player").forEach(p=>{
+p.classList.remove("selected");
+if(p.innerText.includes(name)) p.classList.add("selected");
+});
+
+document.getElementById("result").innerText="Jugador: "+name;
+
+}
+
+function shoot(){
+
+if(!selected) return alert("elige jugador");
+
+const ball=document.getElementById("ball");
+const keeper=document.getElementById("keeper");
+
+keeper.className="keeper";
+
+const player=[...document.querySelectorAll(".player")]
+.find(p=>p.innerText.includes(selected));
+
+const rect=player.getBoundingClientRect();
+
+ball.style.transition="0s";
+ball.style.left=rect.left+30+"px";
+ball.style.top=rect.top+30+"px";
+
+ball.offsetHeight;
+
+const sides=["left","center","right"];
+const shot=sides[Math.floor(Math.random()*3)];
+const dive=sides[Math.floor(Math.random()*3)];
+
+setTimeout(()=>keeper.classList.add(dive),150);
+
+let gx=window.innerWidth-90;
+let gy=window.innerHeight/2;
+
+if(shot==="left") gy-=70;
+if(shot==="right") gy+=70;
+
+ball.style.transition="1s";
+ball.style.left=gx+"px";
+ball.style.top=gy+"px";
+
+setTimeout(()=>{
+
+if(shot===dive){
+atajadas++;
+document.getElementById("result").innerText="🧤 ATAJÓ EL ARQUERO";
+}else{
+goles++;
+document.getElementById("result").innerText="⚽ GOOOOOL de "+selected;
+}
+
+document.getElementById("score").innerText=`⚽ ${goles} | 🧤 ${atajadas}`;
+
+keeper.className="keeper";
+
+ball.style.left="50%";
+ball.style.top="55%";
+
+},1000);
+
+}
+
+render();
+
+document.getElementById("mode").onchange=render;
+
+document.getElementById("playerSelect").onchange=()=>{
+selectPlayer(select.value);
+};
+
+</script>
+
+</body>
+</html>

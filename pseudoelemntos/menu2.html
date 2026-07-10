@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receta con Selectores CSS</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin:40px;
+    background:#fff;
+}
+
+h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.acciones{
+    margin-bottom:20px;
+}
+
+.acciones a{
+    display:inline-block;
+    text-decoration:none;
+    background:#eef2f7;
+    color:#333;
+    padding:12px 18px;
+    border-radius:6px;
+    margin-right:10px;
+    font-size:20px;
+}
+
+.acciones a:hover{
+    background:#dce6f5;
+}
+
+.ingredientes{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-bottom:35px;
+}
+
+.item{
+    background:#fff;
+    border:2px solid #ddd;
+    padding:18px;
+    font-size:20px;
+    box-shadow:2px 2px 5px #ddd;
+}
+
+.fruta{
+    border-left:6px solid orange;
+}
+
+.vegetal{
+    border-left:6px solid green;
+}
+
+.item strong{
+    display:block;
+}
+
+/* FILTROS */
+
+#frutas:target ~ .ingredientes .item:not(.fruta){
+    display:none;
+}
+
+#vegetales:target ~ .ingredientes .item:not(.vegetal){
+    display:none;
+}
+
+#todo:target ~ .ingredientes .item{
+    display:block;
+}
+
+/* PASOS */
+
+.pasos{
+    margin-top:20px;
+    font-size:22px;
+    padding-left:30px;
+}
+
+.pasos li{
+    padding:12px;
+    margin:5px 0;
+}
+
+.actual{
+    font-weight:bold;
+}
+
+/* Selector + */
+.actual + .paso{
+    background:#dff5df;
+}
+
+/* Selector ~ */
+.actual ~ .paso{
+    background:#edfced;
+}
+
+h2{
+    margin-top:35px;
+}
+
+code{
+    background:#eee;
+    padding:2px 5px;
+    border-radius:4px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Anclas para :target -->
+<span id="todo"></span>
+<span id="frutas"></span>
+<span id="vegetales"></span>
+
+<h1>🍲 Receta con Selectores CSS</h1>
+
+<div class="acciones">
+    <a href="#todo">Todos</a>
+    <a href="#frutas">Frutas</a>
+    <a href="#vegetales">Vegetales</a>
+    <a href="#paso2">Siguiente (+)</a>
+    <a href="#paso1">Resto (~)</a>
+</div>
+
+<div class="ingredientes">
+
+    <div class="item fruta">
+        <strong>Manzana</strong>
+    </div>
+
+    <div class="item fruta">
+        <strong>Plátano</strong>
+    </div>
+
+    <div class="item vegetal">
+        <strong>Zanahoria</strong>
+    </div>
+
+    <div class="item vegetal">
+        <strong>Lechuga</strong>
+    </div>
+
+</div>
+
+<ol class="pasos">
+    <li id="paso1" class="paso actual">
+        Lavar los ingredientes
+    </li>
+
+    <li id="paso2" class="paso">
+        Cortar en trozos
+    </li>
+
+    <li id="paso3" class="paso">
+        Mezclar
+    </li>
+
+    <li id="paso4" class="paso">
+        Servir
+    </li>
+</ol>
+
+<h2>Selectores demostrados:</h2>
+
+<ul>
+    <li><code>#filtro:target ~ .clase</code> - Filtrado</li>
+    <li><code>.actual + .paso</code> - Adyacente (+)</li>
+    <li><code>.actual ~ .paso</code> - Hermanos (~)</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejercicio - CSS Buttons</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#ececec;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:50px;
+    font-weight:300;
+}
+
+/* CONTENEDOR */
+.contenedor{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:100px;
+    flex-wrap:wrap;
+}
+
+/* TARJETA */
+.card{
+    width:240px;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 8px 15px rgba(0,0,0,.3);
+}
+
+/* ❤️ CORAZÓN (NO BOTÓN) */
+.icono{
+    text-align:center;
+    font-size:55px;
+    color:#ff6b81;
+    padding:25px;
+
+    /* SOMBRA */
+    box-shadow:0 6px 0 #0d6fa7;
+}
+
+/* efecto click opcional */
+.icono:active{
+    transform:translateY(2px);
+    box-shadow:0 3px 0 #0d6fa7;
+}
+
+/* 🔵 SOLO AZUL ES BOTÓN */
+.texto a{
+    display:block;
+    background:#25a8f0;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:22px;
+    text-decoration:none;
+
+    box-shadow:0 6px 0 #0d6fa7;
+    transition:0.15s;
+}
+
+.texto a:active{
+    box-shadow:0 3px 0 #0d6fa7;
+    transform:translateY(2px);
+}
+
+/* BOTONES */
+.botones{
+    display:grid;
+    grid-template-columns:repeat(2,190px);
+    gap:35px;
+    margin-top:50px;
+}
+
+/* BOTÓN BASE */
+.btn{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:60px;
+    text-decoration:none;
+    color:white;
+    font-size:24px;
+    border-radius:8px;
+    background:linear-gradient(#45c8ff,#1597eb);
+    box-shadow:0 6px 0 #0d6fa7;
+}
+
+/* CLICK */
+.btn:active{
+    box-shadow:0 3px 0 #0d6fa7;
+}
+
+/* BORDE */
+.borde{
+    outline:4px solid #b7d4ea;
+    outline-offset:6px;
+}
+
+/* 🔢 BOTÓN NÚMERO FIJO */
+.numero{
+    justify-content:flex-start;
+    padding-left:75px;
+}
+
+.numero::before{
+    content:"1";
+    position:absolute;
+    left:0;
+    top:0;
+    width:55px;
+    height:100%;
+    background:#2876b2;
+    border-radius:8px 0 0 8px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:28px;
+    font-weight:900;
+
+    pointer-events:none;
+}
+
+/* ➜ FLECHA */
+.flecha{
+    justify-content:flex-start;
+    padding-left:25px;
+    padding-right:60px;
+}
+
+.flecha::after{
+    content:"➜";
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+
+    width:34px;
+    height:34px;
+
+    background:#3f90db;
+    color:#fff;
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:18px;
+    font-weight:900;
+
+    pointer-events:none;
+
+    box-shadow:
+        inset 0 2px 3px rgba(0,0,0,0.35),
+        inset 0 -2px 2px rgba(255,255,255,0.2),
+        0 2px 2px rgba(0,0,0,0.2);
+}
+
+/* INFO */
+.info{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.info h2{
+    color:#25a8f0;
+    font-size:60px;
+}
+
+.info h3{
+    color:#444;
+    margin-top:15px;
+    font-size:32px;
+    font-weight:normal;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Ejercicio</h1>
+
+<div class="contenedor">
+
+    <div>
+
+        <div class="card">
+
+            <div class="icono">❤</div>
+
+            <div class="texto">
+                <a href="#">Love this tutorial!</a>
+            </div>
+
+        </div>
+
+        <div class="botones">
+
+            <a href="#" class="btn borde">Click me!</a>
+            <a href="#" class="btn">Click me!</a>
+            <a href="#" class="btn flecha">Click me!</a>
+            <a href="#" class="btn numero">Click me!</a>
+
+        </div>
+
+    </div>
+
+    <div class="info">
+        <h2>CSS BUTTONS</h2>
+        <h3>WITH PSEUDO-ELEMENTS</h3>
+    </div>
+
+</div>
+
+</body>
+</html>

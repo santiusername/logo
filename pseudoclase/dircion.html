@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>:dir() LTR y RTL</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#0f172a,#1e293b);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      padding:40px;
+    }
+
+    .container{
+      width:100%;
+      max-width:800px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:25px;
+      padding:40px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 20px 40px rgba(0,0,0,.4);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:15px;
+      font-size:40px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#cbd5e1;
+      margin-bottom:35px;
+      line-height:1.7;
+    }
+
+    /* ==========================
+       TEXTAREA
+    ========================== */
+
+    .box{
+      width:100%;
+      min-height:180px;
+      padding:25px;
+      border:none;
+      outline:none;
+      border-radius:20px;
+      font-size:22px;
+      resize:none;
+      transition:.4s;
+      background:#0f172a;
+      color:white;
+    }
+
+    /* ==========================
+       :dir(ltr)
+    ========================== */
+
+    .box:dir(ltr){
+      text-align:left;
+      border:3px solid #3b82f6;
+      background:rgba(37,99,235,.12);
+    }
+
+    /* ==========================
+       :dir(rtl)
+    ========================== */
+
+    .box:dir(rtl){
+      text-align:right;
+      border:3px solid #ef4444;
+      background:rgba(239,68,68,.12);
+    }
+
+    /* ==========================
+       BOTONES
+    ========================== */
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      margin-top:30px;
+    }
+
+    button{
+      flex:1;
+      padding:18px;
+      border:none;
+      border-radius:18px;
+      font-size:18px;
+      color:white;
+      cursor:pointer;
+      transition:.3s;
+      font-weight:bold;
+    }
+
+    button:hover{
+      transform:translateY(-4px);
+    }
+
+    .ltr-btn{
+      background:#2563eb;
+    }
+
+    .ltr-btn:hover{
+      background:#1d4ed8;
+    }
+
+    .rtl-btn{
+      background:#dc2626;
+    }
+
+    .rtl-btn:hover{
+      background:#b91c1c;
+    }
+
+    .status{
+      margin-top:25px;
+      text-align:center;
+      font-size:18px;
+      color:#cbd5e1;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Pseudoclase CSS :dir()</h1>
+
+    <p class="subtitle">
+      Presiona los botones para cambiar la dirección
+      del texto entre izquierda (LTR)
+      y derecha (RTL).
+    </p>
+
+    <!-- CAJA -->
+
+    <textarea
+      id="textBox"
+      class="box"
+      dir="ltr"
+      placeholder="Escribe aquí..."
+    ></textarea>
+
+    <!-- BOTONES -->
+
+    <div class="buttons">
+
+      <button
+        class="ltr-btn"
+        onclick="setLTR()"
+      >
+        ⬅ Pasar a Izquierda
+      </button>
+
+      <button
+        class="rtl-btn"
+        onclick="setRTL()"
+      >
+        ➡ Pasar a Derecha
+      </button>
+
+    </div>
+
+    <!-- ESTADO -->
+
+    <div
+      class="status"
+      id="status"
+    >
+      Dirección actual: LTR (Izquierda)
+    </div>
+
+  </div>
+
+  <script>
+
+    const textBox =
+      document.getElementById("textBox");
+
+    const status =
+      document.getElementById("status");
+
+    function setLTR(){
+
+      textBox.setAttribute("dir","ltr");
+
+      status.innerHTML =
+        "Dirección actual: LTR (Izquierda)";
+    }
+
+    function setRTL(){
+
+      textBox.setAttribute("dir","rtl");
+
+      status.innerHTML =
+        "Dirección actual: RTL (Derecha)";
+    }
+
+  </script>
+
+</body>
+</html>
